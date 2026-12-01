@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinalsPlanner: exam dates in, study plan out</title>
+<style>
+  :root { --ink:#141834; --ink2:#454a66; --muted:#6b6f86; --paper:#f7f7fa; --card:#fdfdff; --line:#e1e2ec; --accent:#4044a8; --lime:#d0f060; --error:#a3241b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--paper); }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { background: var(--ink); color: #f4f4ec; border-radius: 16px; padding: 24px 28px; margin-bottom: 24px; }
+  header h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.5px; }
+  header h1 span { color: var(--lime); }
+  header p { margin: 0; color: #b9bcd9; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin-bottom: 16px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  form, .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink2); font-weight: 600; }
+  input, select { font: inherit; padding: 8px 10px; border: 1px solid #c9cbe0; border-radius: 8px; background: #fff; color: var(--ink); min-width: 140px; }
+  input:focus, select:focus, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #f4f4ec; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--ink); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  ul#exam-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+  ul#exam-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .tag { font-size: 13px; color: var(--muted); }
+  .remove { padding: 4px 10px; font-size: 14px; background: #fff; color: var(--ink2); border-color: #c9cbe0; }
+  #errors { color: var(--error); font-weight: 600; margin-top: 12px; }
+  #errors:empty { display: none; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+  .block { display: inline-block; margin: 2px 6px 2px 0; padding: 2px 8px; border-radius: 999px; background: #e8e9f6; color: var(--ink); font-size: 14px; white-space: nowrap; }
+  .exam-day { background: var(--lime); font-weight: 700; }
+  .hint { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .ok { color: #1f6b3a; }
+  .short { color: var(--error); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Finals<span>Planner</span></h1>
+    <p>Exam dates in → a day-by-day study plan out, ready for your calendar.</p>
+  </header>
+
+  <section aria-labelledby="h-exams">
+    <h2 id="h-exams">1 · Your exams</h2>
+    <form id="exam-form">
+      <label>Course <input id="course" required maxlength="40" placeholder="e.g. CMPT 225" autocomplete="off"></label>
+      <label>Exam date <input id="date" type="date" required></label>
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="1">1 · easier</option>
+          <option value="2" selected>2 · medium</option>
+          <option value="3">3 · hard</option>
+        </select>
+      </label>
+      <button type="submit">Add exam</button>
+    </form>
+    <ul id="exam-list" aria-live="polite"></ul>
+  </section>
+
+  <section aria-labelledby="h-settings">
+    <h2 id="h-settings">2 · Settings</h2>
+    <div class="row">
+      <label>Start studying on <input id="start" type="date"></label>
+      <label>Max study hours per day <input id="cap" type="number" min="1" max="10" step="1" value="4"></label>
+    </div>
+    <p class="hint">Blocks are 1 hour, starting at 9:00, 10:00, 11:00, 13:00, 14:00 ... with lunch and dinner breaks.</p>
+  </section>
+
+  <section aria-labelledby="h-plan">
+    <h2 id="h-plan">3 · Your plan</h2>
+    <div class="row">
+      <button id="generate" type="button">Generate plan</button>
+      <button id="download" type="button" class="secondary" disabled>Download .ics</button>
+    </div>
+    <div id="errors" role="alert"></div>
+    <div id="result"></div>
+  </section>
+</main>
+
+<script src="planner.js"></script>
+<script>
+(function () {
+  var STORE = 'finalsplanner.v1';
+  var state = { exams: [], startDate: '', dailyCap: 4 };
+  var lastPlan = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function todayISO() { return Planner.toISODate(new Date()); }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage may be blocked; the app still works */ } }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (s && Array.isArray(s.exams)) state = s;
+    } catch (e) { /* ignore broken storage */ }
+    if (!state.startDate) state.startDate = todayISO();
+  }
+  function text(tag, value, cls) { var el = document.createElement(tag); el.textContent = value; if (cls) el.className = cls; return el; }
+  function niceDate(iso) {
+    return Planner.parseDate(iso).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  function renderExams() {
+    var list = $('exam-list');
+    list.replaceChildren();
+    state.exams.forEach(function (e, i) {
+      var li = document.createElement('li');
+      var left = document.createElement('div');
+      left.append(text('strong', e.course), document.createTextNode(' '), text('span', niceDate(e.date) + ' · difficulty ' + e.difficulty, 'tag'));
+      var btn = text('button', 'Remove', 'remove');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Remove ' + e.course);
+      btn.addEventListener('click', function () { state.exams.splice(i, 1); save(); renderExams(); clearPlan(); });
+      li.append(left, btn);
+      list.append(li);
+    });
+    if (!state.exams.length) list.append(text('li', 'No exams yet. Add your first one above.', 'tag'));
+  }
+
+  function clearPlan() { lastPlan = null; $('download').disabled = true; $('result').replaceChildren(); }
+
+  function renderPlan(plan) {
+    var result = $('result');
+    result.replaceChildren();
+    var examOn = {};
+    plan.exams.forEach(function (e) { (examOn[e.date] = examOn[e.date] || []).push(e.course); });
+
+    result.append(text('p', 'Planned ' + plan.totalHours + ' study hours from ' + niceDate(plan.startDate) + ' (max ' + plan.dailyCap + ' h/day).', 'hint'));
+
+    var summary = document.createElement('table');
+    summary.innerHTML = '<thead><tr><th>Course</th><th>Exam</th><th>Difficulty</th><th>Planned</th><th>Study days</th></tr></thead>';
+    var sb = document.createElement('tbody');
+    plan.exams.forEach(function (e) {
+      var tr = document.createElement('tr');
+      var tight = e.scheduled < 0.8 * e.target;
+      var planned = text('td', e.scheduled + ' h' + (e.scheduled < e.target ? ' of ' + e.target + ' h goal' : '') + (tight ? ': short on days, consider starting earlier' : ''), tight ? 'short' : 'ok');
+      tr.append(text('td', e.course), text('td', niceDate(e.date)), text('td', String(e.difficulty)), planned, text('td', String(e.studyDays)));
+      sb.append(tr);
+    });
+    summary.append(sb);
+    result.append(summary);
+
+    var table = document.createElement('table');
+    table.innerHTML = '<thead><tr><th style="width:22%">Day</th><th>Study blocks</th></tr></thead>';
+    var tb = document.createElement('tbody');
+    var blocksOn = {};
+    plan.days.forEach(function (d) { blocksOn[d.date] = d.blocks; });
+    var lastDate = plan.exams.reduce(function (m, e) { return e.date > m ? e.date : m; }, plan.startDate);
+    var day = Planner.parseDate(plan.startDate);
+    while (Planner.toISODate(day) <= lastDate) {
+      var iso = Planner.toISODate(day);
+      var tr = document.createElement('tr');
+      var cell = document.createElement('td');
+      (examOn[iso] || []).forEach(function (c) { cell.append(text('span', 'EXAM: ' + c, 'block exam-day')); });
+      (blocksOn[iso] || []).forEach(function (b) { cell.append(text('span', b.start + ' ' + b.course, 'block')); });
+      if (!cell.children.length) cell.append(text('span', 'Rest day', 'tag'));
+      tr.append(text('td', niceDate(iso)), cell);
+      tb.append(tr);
+      day = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+    }
+    table.append(tb);
+    result.append(table);
+  }
+
+  $('exam-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    state.exams.push({ course: $('course').value.trim(), date: $('date').value, difficulty: Number($('difficulty').value) });
+    save(); renderExams(); clearPlan();
+    $('course').value = ''; $('course').focus();
+  });
+  $('start').addEventListener('change', function () { state.startDate = $('start').value; save(); clearPlan(); });
+  $('cap').addEventListener('change', function () { state.dailyCap = Number($('cap').value); save(); clearPlan(); });
+
+  $('generate').addEventListener('click', function () {
+    var plan = Planner.makePlan(state.exams, { startDate: state.startDate, dailyCap: Number(state.dailyCap) });
+    $('errors').replaceChildren();
+    if (!plan.ok) {
+      clearPlan();
+      plan.errors.forEach(function (m) { $('errors').append(text('div', m)); });
+      return;
+    }
+    lastPlan = plan;
+    renderPlan(plan);
+    $('download').disabled = false;
+  });
+
+  $('download').addEventListener('click', function () {
+    if (!lastPlan) return;
+    var blob = new Blob([Planner.toICS(lastPlan)], { type: 'text/calendar;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'finals-study-plan.ics';
+    document.body.append(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  });
+
+  load();
+  $('start').value = state.startDate;
+  $('cap').value = state.dailyCap;
+  renderExams();
+})();
+</script>
+</body>
+</html>
