@@ -87,7 +87,7 @@ The **context window** is the agent's working memory: every message, every file 
 
 ## Continuous integration (CI)
 
-This kit includes [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). When you push to GitHub, GitHub Actions runs the tests on a fresh machine and shows a green check or a red cross next to each commit. For your own project, change the `run:` line to your test command.
+This kit includes [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). GitHub Actions runs the FinalsPlanner checks on a fresh machine for pushes and pull requests. For your own project, change the `run:` line to your test command.
 
 ---
 

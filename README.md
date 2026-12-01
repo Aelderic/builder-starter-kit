@@ -6,7 +6,7 @@ Go from *using* AI to *building* with it. This kit runs a four-step loop, and ea
 
 > Companion kit for the talk **"From Users to Builders"** by Anson Koh at the AKCSE YG Pan-Canadian AI Webinar, December 1, 2026.
 
-**New here? Open [START-HERE.md](START-HERE.md).** It has a 10-minute path, a 1-hour path and a weekend path.
+**New here? Open [START-HERE.md](START-HERE.md).** Try the 10-minute walkthrough with no installs, then pick the 1-hour or weekend path to build your own project.
 
 ---
 
@@ -52,7 +52,8 @@ builder-starter-kit/
 │   └── FAQ.md               Questions students ask
 ├── examples/finals-planner/ A complete worked example: idea, spec, plan, app, tests
 ├── RESOURCES.md             Free tools, courses and references
-└── .github/workflows/ci.yml Runs the tests on every push
+├── .gitignore               Keeps local secrets and build files out of Git
+└── .github/workflows/ci.yml Runs the example checks on pushes and pull requests
 ```
 
 ## Install the skills
@@ -60,8 +61,8 @@ builder-starter-kit/
 The skills follow the open [Agent Skills](https://agentskills.io) standard, so they work in OpenCode, GitHub Copilot, Cursor, Claude Code, Codex and many more agents.
 
 ```bash
-npx skills add .                                # from inside this folder
-npx skills add <owner>/builder-starter-kit      # or from GitHub
+npx skills add .                            # from inside this kit folder
+npx skills add Aelderic/builder-starter-kit  # from your own project folder
 ```
 
 In QwenWork or the Claude apps, upload a ZIP from `skill-zips/`. Read every skill before you install it, including these.

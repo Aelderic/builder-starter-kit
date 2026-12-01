@@ -4,19 +4,27 @@ This kit turns the loop from the talk into files you can use tonight:
 
 **1 Idea → 2 Spec → 3 Code → 4 Prompt**
 
-You don't need to read everything. Pick the path that fits the time you have.
+On GitHub, choose **Use this template** to create your own repo, or [download the ZIP](https://github.com/Aelderic/builder-starter-kit/archive/refs/heads/main.zip) and extract it. Pick the path that fits the time you have.
 
 ---
 
 ## Path A · 10 minutes: see the loop work
 
-1. Open `examples/finals-planner/index.html` in your browser. It's a finished app built with this loop, with nothing to install.
-2. Open `examples/finals-planner/SPEC.md` and read the acceptance criteria (AC1–AC6). That's what "done" means for this app.
-3. If you have Node.js, run the tests from the kit folder:
+1. In your downloaded or cloned kit, open `examples/finals-planner/index.html` in a browser. The app runs locally without an account or an install.
+2. To reproduce the webinar example, add these exams and set **Start studying on** to **December 1, 2026** and **Max study hours per day** to **4**. Click **Generate plan** to see a **54-hour** plan, then try **Download .ics**.
+
+   | Course | Exam date | Difficulty |
+   |---|---|---|
+   | CMPT 225 | December 10, 2026 | 3 |
+   | MATH 232 | December 14, 2026 | 2 |
+   | ECON 103 | December 16, 2026 | 1 |
+
+3. Read the acceptance criteria (AC1–AC6) in the [FinalsPlanner spec](examples/finals-planner/SPEC.md). Change the daily cap and generate again to see AC1 in action.
+4. If you have Node.js, run the tests from the kit folder:
    ```bash
    node examples/finals-planner/test.js
    ```
-   Every `PASS` line names an acceptance criterion. That's what "verify" means in this kit.
+   Expect `All 7 checks passed`, including checks for the six acceptance criteria and for input validation.
 
 ## Path B · 1 hour: run the loop on your own idea
 
@@ -27,6 +35,8 @@ You need one AI tool. All of these have a free path (details and links in [RESOU
 | Nothing to install | QwenWork (web) | Sign up, then upload a skill ZIP from [`skill-zips/`](skill-zips/) |
 | An agent in your terminal | OpenCode | `curl -fsSL https://opencode.ai/install \| bash`, then run `opencode` in your project folder |
 | An agent in VS Code | GitHub Copilot (Copilot Free) | Sign in to GitHub Copilot in VS Code and switch the chat to Agent mode |
+
+For this path, [install the skills](#install-the-skills) or use the [copy-paste prompts](04-prompt/PROMPTS.md) at each step.
 
 Then run the four steps:
 
@@ -46,7 +56,7 @@ Finish every Must criterion in your spec, then follow [`guides/SHIP-IT.md`](guid
 
 ---
 
-## Install the skills (once)
+## Install the skills
 
 The five skills in [`skills/`](skills/) follow the open [Agent Skills](https://agentskills.io) standard, so the same files work in OpenCode, GitHub Copilot, Cursor, Claude Code, Codex and many other agents.
 
@@ -54,8 +64,8 @@ The five skills in [`skills/`](skills/) follow the open [Agent Skills](https://a
 # From inside this kit folder (needs Node.js):
 npx skills add .
 
-# Or straight from GitHub, once the kit is in a repo:
-npx skills add <owner>/builder-starter-kit
+# From your own project folder, install from GitHub:
+npx skills add Aelderic/builder-starter-kit
 ```
 
 In QwenWork or the Claude apps, upload a ZIP from [`skill-zips/`](skill-zips/) instead. Read any skill before you install it, including these ones.
