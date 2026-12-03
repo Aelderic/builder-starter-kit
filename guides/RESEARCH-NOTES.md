@@ -13,6 +13,16 @@ Use these sources to choose what to measure and what to verify on your own proje
 
 For a small personal experiment, write down the task, tool, check, elapsed time, and rework time. Repeat across similar tasks. A few observations can guide your own habits while leaving uncertainty about cause and effect.
 
+## What developers do with prompts
+
+| Source | What the researchers observed | A check you can use |
+|---|---|---|
+| [Basmov, Goldberg, and Tsarfaty, Prompts in the Wild (2026 preprint)](https://arxiv.org/html/2608.12905v1) | The authors collected 57,500 unique application prompts from GitHub. Question answering, text generation, extraction, summarization, and classification were the five most frequent task labels in their dataset (Table 9). | Pick a [feature template](../04-prompt/AI-FEATURES.md), try it on three examples from your use case, and inspect the errors. |
+| [Tafreshipour et al., Prompting in the Wild (MSR 2025)](https://arxiv.org/abs/2412.17298) | Across 1,262 prompt changes in 243 GitHub repositories, 21.9% of changes were documented in commit messages. | Commit the prompt alongside a regression case. Explain which failure motivated the edit and how the output changed. |
+| [Liu et al., Lost in the Middle (TACL 2024)](https://aclanthology.org/2024.tacl-1.9/) | On the document QA and retrieval tasks studied, moving relevant information within a long input often changed the result. | Move the same supporting excerpt to the beginning, middle, and end. Check whether your model gives a supported answer each time. |
+
+These studies describe particular repositories, tasks, and models. For reported use of specific frameworks, see the [developer-survey figures](FRAMEWORKS.md#what-developers-reported-using).
+
 ## Engineering guidance
 
 - **Start with the simplest architecture that can pass your cases.** Try code or one model call before a workflow with multiple calls. Give an agent tools and decision-making only where that flexibility helps. [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents)
