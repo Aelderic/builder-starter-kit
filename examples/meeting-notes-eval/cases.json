@@ -1,0 +1,35 @@
+[
+  {
+    "id": "explicit",
+    "note": "Mina will send the agenda by 2027-01-08.",
+    "expected": [{"task": "Send the agenda", "owner": "Mina", "due_date": "2027-01-08"}]
+  },
+  {
+    "id": "missing-date",
+    "note": "Sam will book the study room. We have not picked a date.",
+    "expected": [{"task": "Book the study room", "owner": "Sam", "due_date": null}]
+  },
+  {
+    "id": "missing-owner",
+    "note": "The group agreed to publish the signup form by 2027-01-12. Nobody volunteered to do it.",
+    "expected": [{"task": "Publish the signup form", "owner": null, "due_date": "2027-01-12"}]
+  },
+  {
+    "id": "tentative",
+    "note": "Maybe we could invite a guest speaker. We did not decide to invite one.",
+    "expected": []
+  },
+  {
+    "id": "multiple",
+    "note": "Lee will reserve the projector by 2027-01-15. Noor will draft the poster by 2027-01-14.",
+    "expected": [
+      {"task": "Reserve the projector", "owner": "Lee", "due_date": "2027-01-15"},
+      {"task": "Draft the poster", "owner": "Noor", "due_date": "2027-01-14"}
+    ]
+  },
+  {
+    "id": "empty",
+    "note": "",
+    "expected": []
+  }
+]

@@ -71,7 +71,7 @@ Small commits with clear messages let you, a teammate or the agent find exactly 
 ## When the agent gets stuck
 
 - **Two-strikes rule.** If the same fix fails twice, stop. Every failed attempt stays in the conversation and makes the next guess worse.
-- **Go back to safety.** If the code got messy, return to your last good commit (`git restore .` throws away uncommitted changes).
+- **Save work before undoing it.** Run `git status` and `git diff`, then stash or commit anything you want to keep. Use `git restore <file>` only for edits you intend to discard and `git revert <commit>` to undo a shared commit.
 - **Start fresh.** Open a new session (`/clear` in most terminal agents) and write a better prompt: what you expected, what happened, the exact error, steps to reproduce, and what you already tried.
 - **Hypotheses before fixes.** `List 3 likely causes, ranked, and how to test each. Don't change any code yet.`
 - **Reproduce first.** `Write a failing test that shows this bug, then fix it.`
@@ -87,7 +87,7 @@ The **context window** is the agent's working memory: every message, every file 
 
 ## Continuous integration (CI)
 
-This kit includes [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). GitHub Actions runs the FinalsPlanner checks on a fresh machine for pushes and pull requests. For your own project, change the `run:` line to your test command.
+This kit includes [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). GitHub Actions runs both examples on pushes and pull requests. For your own project, replace the example commands with your checks.
 
 ---
 

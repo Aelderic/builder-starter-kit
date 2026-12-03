@@ -1,0 +1,11 @@
+{
+  "explicit": [{"task": "Send the agenda", "owner": "Mina", "due_date": "2027-01-08"}],
+  "missing-date": [{"task": "Book the study room", "owner": "Sam", "due_date": null}],
+  "missing-owner": [{"task": "Publish the signup form", "owner": null, "due_date": "2027-01-12"}],
+  "tentative": [],
+  "multiple": [
+    {"task": "Draft the poster", "owner": "Noor", "due_date": "2027-01-14"},
+    {"task": "Reserve the projector", "owner": "Lee", "due_date": "2027-01-15"}
+  ],
+  "empty": []
+}
