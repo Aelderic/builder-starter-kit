@@ -1,48 +1,16 @@
 ---
 name: idea-to-spec
-description: Turns a rough project idea into a one-page IDEA.md brief and a testable SPEC.md by interviewing the user one question at a time. Use when someone wants to start a new project, scope an idea, write a spec, PRD or requirements, or define acceptance criteria before any code is written.
+description: Turn a rough project idea into a one-page idea brief and a testable spec. Use when someone wants to scope a student project, define its requirements, or agree on acceptance criteria before coding.
 license: MIT
 metadata:
   author: Anson Koh
-  version: "1.1"
+  version: "1.2"
 ---
 
-# Idea to Spec
+# Idea to spec
 
-Help the user go from a vague idea to two files:
-- `IDEA.md`: the problem, who has it, and the smallest version worth building
-- `SPEC.md`: what "done" means, with numbered, testable acceptance criteria
-
-Do not write application code in this skill.
-
-If the user has no idea yet, ask what took them too long or annoyed them this week, or point them to `01-idea/IDEA-BANK.md` if the project has it. For a first build, favour ideas whose core logic is ordinary code (calculations, sorting, scheduling) over ideas that need an AI model inside the app, because they are easier to test.
-
-## Steps
-
-1. **Interview for IDEA.md.** Ask ONE question per message, in this order, and wait for each answer:
-   1. What problem do you run into, and how often?
-   2. Who has it? Start with the user themselves.
-   3. What is the ONE core action, written as "X in → Y out"?
-   4. What would you see or click that proves it works?
-   5. What can we cut so it is demo-able in 48 hours? (Default: no login, payments or backend.)
-
-   If the idea is too big for a weekend, say so kindly and propose a smaller version.
-2. **Write IDEA.md** using `assets/IDEA.template.md`. Use the user's own words for the Problem section. Show it and ask for corrections.
-3. **Clarify for the spec.** Ask up to 5 more questions, one at a time, only about things a coding agent would otherwise have to guess: data, edge cases, platform, limits, privacy.
-4. **Write SPEC.md** using `assets/SPEC.template.md`:
-   - User stories in "As a ..., I want ..., so that ..." form.
-   - Scope as Must / Should / Won't.
-   - 4–8 acceptance criteria numbered AC1, AC2, ... in Given / When / Then form. Each one must be checkable by running the app or a test, and at least one must cover bad input or an edge case (empty input, a past date, a duplicate).
-   - Tech constraints that keep v0.1 small (for example: single page, no backend, no new dependencies).
-   - Open questions that are still unresolved.
-
-   Keep the spec to about one page.
-5. **Self-review before handing over.** Flag and fix any acceptance criterion that cannot be tested, anything ambiguous, and any scope that will not fit in 48 hours.
-6. **Hand off.** Save both files in the project root and suggest the next step: "Use the build-in-steps skill on SPEC.md."
-
-## Rules
-
-- One question per message during interviews. Keep questions short.
-- Do not invent requirements the user did not agree to. Put them under Open questions instead.
-- Prefer plain language over jargon; the user may be a first-year student.
-- No application code, and no installing anything.
+1. Read any brief the user supplied. Interview them one question at a time about what is still missing. Establish who has the problem, what they do today, what goes in, and what successful output looks like. If needed, ask what took too long this week.
+2. Draft `IDEA.md` from the [idea template](assets/IDEA.template.md) using the user’s words. Choose a version they can demo in a weekend and set aside features they want later.
+3. Clarify decisions that affect behavior, platform, data handling, or limits. Draft `SPEC.md` from the [spec template](assets/SPEC.template.md). Agree on the Must, Should, and Won’t items.
+4. Number 4–8 observable acceptance criteria. Cover every Must, one ordinary input, and at least one invalid or ambiguous input. Give each check a result a student can recognize. Record undecided requirements as open questions.
+5. Deliver the two files together in the project root, or provide their Markdown in chat. Replace the template prompts with the student’s answers. Hand off the agreed spec for task planning.

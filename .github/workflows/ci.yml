@@ -21,3 +21,5 @@ jobs:
         run: node examples/finals-planner/test.js
       - name: Run meeting-notes eval
         run: node examples/meeting-notes-eval/score.js examples/meeting-notes-eval/passing.json
+      - name: Check downloadable skills against their sources
+        run: python3 scripts/package_skills.py --check

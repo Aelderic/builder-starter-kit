@@ -1,6 +1,10 @@
 ---
 name: debug-systematically
 description: Isolate and verify a reproducible software bug or failing test. Use when the user reports unexpected behavior, a regression, or a fix that did not work and wants help finding the cause.
+license: MIT
+metadata:
+  author: Anson Koh
+  version: "1.0"
 ---
 
 # Debug systematically

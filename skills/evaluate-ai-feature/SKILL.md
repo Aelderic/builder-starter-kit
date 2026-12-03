@@ -1,6 +1,10 @@
 ---
 name: evaluate-ai-feature
 description: Design or run an evaluation for a prompt, language-model feature, or tool-using agent. Use to compare model or prompt versions, grade outputs against examples, or catch a model-output regression.
+license: MIT
+metadata:
+  author: Anson Koh
+  version: "1.0"
 ---
 
 # Evaluate an AI feature

@@ -1,6 +1,10 @@
 ---
 name: design-agent-workflow
 description: Plan a model-powered workflow that may use tools or take actions. Use to decide between ordinary code, a model call, a fixed workflow, and an agent, then define permissions, review points, and checks.
+license: MIT
+metadata:
+  author: Anson Koh
+  version: "1.0"
 ---
 
 # Design an agent workflow

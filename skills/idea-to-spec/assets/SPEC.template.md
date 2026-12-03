@@ -1,41 +1,48 @@
-# SPEC.md: <project name> v0.1
+# Spec · [Project name] v0.1
 
-> A spec is a one-page contract between you and your AI agent. Write it **before** any code.
-> The most important section is **Acceptance criteria**. It is the part the AI cannot guess, and it is how you check the AI's work.
+Use the idea brief to fill one page. Replace the examples and prompts below. The [completed FinalsPlanner spec](https://github.com/Aelderic/builder-starter-kit/blob/main/examples/finals-planner/SPEC.md) shows how the pieces fit together.
 
 ## 1. Goal
-<!-- One sentence: who it is for and what it lets them do. -->
+
+What will one user be able to do when the first version works?
 
 ## 2. Users
-<!-- Who, how many, and in what context (device, time pressure, accessibility needs). -->
+
+Who will use it, on which device, and in what situation?
 
 ## 3. User stories
-- As a <user>, I want to <action> so that <outcome>.
-- As a <user>, I want to <action> so that <outcome>.
+
+- As a [user], I want to [take an action] so I can [get an outcome].
 
 ## 4. Scope (MoSCoW)
-**Must**: v0.1 fails without these
-- ...
 
-**Should**: nice for v0.1, and the first to cut
-- ...
+This kit uses three priorities from [MoSCoW prioritization, Agile Business Consortium](https://www.agilebusiness.org/resource/what-is-moscow-prioritization/).
 
-**Won't**: explicitly not in v0.1
-- ...
+- **Must** — The first demo needs this to work.
+- **Should** — Valuable once the Must items work.
+- **Won’t this time** — Park this for a later version.
 
 ## 5. Acceptance criteria
-<!-- Testable statements in Given / When / Then form. Number them (AC1, AC2, ...)
-     so prompts, tasks and commits can refer to them. Aim for 4–8. -->
-- **AC1**: Given ..., when ..., then ...
-- **AC2**: Given ..., when ..., then ...
-- **AC3**: Given ..., when ..., then ...
+
+Number 4–8 observable checks. Cover every Must and include one bad input. *Given* sets the scene, *when* names the action, and *then* states the result. [Cucumber’s Gherkin reference](https://cucumber.io/docs/gherkin/reference/)
+
+- **AC1** — Given [starting condition], when [action], then [observable outcome].
+- **AC2** — Given [invalid input], when [action], then [message or safe outcome].
+
+For example, given a four-hour daily cap, when a student generates a plan, then every day shows at most four study hours.
 
 ## 6. Tech constraints
-<!-- Language and framework, "single page", "no backend", "no new dependencies",
-     supported browsers/devices, data and privacy rules. -->
+
+List the constraints your checks depend on, such as supported devices, offline use, keyboard access, or where data can be stored.
 
 ## 7. Out of scope
-<!-- The Won'ts that matter, plus parts of the codebase the agent should NOT touch. -->
+
+Name any project area the work should leave alone.
 
 ## 8. Open questions
-<!-- Decisions you have not made yet. Ask your agent to raise these before coding. -->
+
+List decisions that would change the behavior. Resolve any that affect the first task.
+
+## Spec review prompt
+
+> Read IDEA.md and SPEC.md together. Which Must has no check? Is any result ambiguous? What could we cut and still demo the core action this weekend? Suggest specific edits.
