@@ -1,7 +1,7 @@
 # FAQ.md: questions students ask
 
 ### Do I need to know how to code?
-No, but you'll learn faster if you try to understand what the agent writes. Start with Path A in [`START-HERE.md`](../START-HERE.md), use the `learn-as-you-build` skill after each task, and add the Week 1 courses in [`LEARNING-PATH.md`](LEARNING-PATH.md) when you're ready.
+You can start as a beginner. Try the [10-minute walkthrough](../START-HERE.md), then use `learn-as-you-build` to understand what the agent writes as you take on your own project.
 
 ### Is using AI allowed for my coursework?
 It depends on the course, so check each syllabus and ask your instructor when it's unclear. Personal projects, clubs and most hackathons are fair game, but read their rules too. See [`SAFETY.md`](SAFETY.md).
