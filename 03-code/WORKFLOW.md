@@ -38,8 +38,6 @@ Open newly listed files before staging them. Check that the files belong to the 
 
 ## Run checks on GitHub
 
-The kit’s [GitHub Actions workflow](../.github/workflows/ci.yml) runs both worked examples and checks the skill downloads on pushes and pull requests. Look under **Actions**, open the run for your commit, and read the failing step if a check turns red. In your own project, use the commands that verify your own spec.
-
-If you adapt the kit’s skills, run `python3 scripts/package_skills.py` from the kit root after editing. It refreshes the ZIPs, license notices, and the idea skill’s copies of the project templates. Run it with `--check` to verify them.
+The kit’s [GitHub Actions workflow](../.github/workflows/ci.yml) runs both worked examples and checks the skill templates and license notices on pushes and pull requests. Look under **Actions**, open the run for your commit, and read the failing step if a check turns red. In your own project, use the commands that verify your own spec.
 
 [Copy-paste prompts](../04-prompt/PROMPTS.md) · [Research on small tasks and verification](../guides/RESEARCH-NOTES.md)

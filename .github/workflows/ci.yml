@@ -21,5 +21,10 @@ jobs:
         run: node examples/finals-planner/test.js
       - name: Run meeting-notes eval
         run: node examples/meeting-notes-eval/score.js examples/meeting-notes-eval/passing.json
-      - name: Check downloadable skills against their sources
-        run: python3 scripts/package_skills.py --check
+      - name: Check the workshop skill sources
+        run: |
+          cmp 01-idea/IDEA.md skills/idea-to-spec/assets/IDEA.template.md
+          cmp 02-spec/SPEC.md skills/idea-to-spec/assets/SPEC.template.md
+          for skill in skills/*/; do
+            cmp LICENSE "${skill}LICENSE"
+          done
