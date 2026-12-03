@@ -33,7 +33,7 @@ Finish the Must criteria and follow the [shipping guide](guides/SHIP-IT.md). If 
 
 ## Install a skill
 
-Read the instructions for the job you want. You can paste them into a chat. To install one in a supported coding agent, run these commands from your project folder and select your agent when prompted.
+Read the instructions for the job you want. You can paste them into a chat. The commands below install a workshop skill. To install one in a supported coding agent, run these commands from your project folder and select your agent when prompted.
 
 ```bash
 npx skills add Aelderic/builder-starter-kit --list
@@ -42,15 +42,6 @@ npx skills add Aelderic/builder-starter-kit --skill idea-to-spec
 
 For example, ask “Use idea-to-spec to interview me about a project for my student club.”
 
-| Job | Skill instructions |
-|---|---|
-| Turn an idea into a testable spec | [idea-to-spec](skills/idea-to-spec/SKILL.md) |
-| Build a spec one task at a time | [build-in-steps](skills/build-in-steps/SKILL.md) |
-| Reproduce and fix a bug | [debug-systematically](skills/debug-systematically/SKILL.md) |
-| Review a change before committing | [review-before-commit](skills/review-before-commit/SKILL.md) |
-| Understand and practice generated code | [learn-as-you-build](skills/learn-as-you-build/SKILL.md) |
-| Compare prompts or model outputs | [evaluate-ai-feature](skills/evaluate-ai-feature/SKILL.md) |
-| Plan a workflow with tools and permissions | [design-agent-workflow](skills/design-agent-workflow/SKILL.md) |
-| Save a recurring workflow | [save-as-skill](skills/save-as-skill/SKILL.md) |
+Browse [the skill directory](skills/README.md) for the eight workshop skills and creator-maintained skills for slides, UI, testing, and data.
 
 [Printable cheat sheet](CHEATSHEET.pdf) · [Four-week learning path](guides/LEARNING-PATH.md)

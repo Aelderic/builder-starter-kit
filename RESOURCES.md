@@ -17,13 +17,8 @@ For student benefits, check the [GitHub Student Developer Pack](https://educatio
 
 ## UI, slides, and reusable toolsets
 
-| What you want to make | Upstream tool and credit |
-|---|---|
-| A clearer interface | Review hierarchy, spacing, and consistency with [Impeccable by Paul Bakaus and contributors](https://github.com/pbakaus/impeccable). Check keyboard focus, contrast, and form labels with [W3C WAI’s Easy Checks](https://www.w3.org/WAI/test-evaluate/easy-checks/). |
-| A research or class presentation | Plan the argument, slide titles, and citations with [Gabberflast’s academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill), which informed the webinar deck. For PowerPoint file creation and editing, see [Anthropic’s PPTX skill](https://github.com/anthropics/skills/tree/main/skills/pptx). |
-| A slide deck you can share or edit | Render Markdown to PowerPoint with [Quarto by Posit and contributors](https://quarto.org/docs/presentations/), edit visually with [Canva Presentations](https://www.canva.com/presentations/), or work with an existing deck using [OpenAI’s Google Slides skill](https://github.com/openai/plugins/blob/main/plugins/google-drive/skills/google-slides/SKILL.md). |
-
-The [eight kit skills](START-HERE.md#install-a-skill) are by Anson Koh and use the [kit’s MIT license](LICENSE). Each linked project has its own terms. Read a third-party skill’s instructions and scripts before giving it access to a project.
+- **UI design and review.** Find Impeccable and frontend skills with their original credits in the [skill directory](skills/README.md). For a manual review, check keyboard focus, contrast, and form labels with [W3C WAI’s Easy Checks](https://www.w3.org/WAI/test-evaluate/easy-checks/).
+- **Slide production.** The [skill directory](skills/README.md) covers academic talks, PowerPoint files, and Google Slides. For a Markdown workflow, use [Quarto by Posit and contributors](https://quarto.org/docs/presentations/). For a visual editor, use [Canva Presentations](https://www.canva.com/presentations/).
 
 ## Learn while building
 
