@@ -1,6 +1,6 @@
 # Start here
 
-Start with a working app, then use **Idea → Spec → Code → Prompt** on a project of your own.
+This is the hands-on webinar walkthrough. To browse skills, products, frameworks, prompts, or research, open the [resource index](README.md).
 
 ## 10 minutes · Try the worked example
 
@@ -30,6 +30,10 @@ To keep your work on GitHub, **Use this template → Create a new repository** m
 ## A weekend · Ship it
 
 Finish the Must criteria and follow the [shipping guide](guides/SHIP-IT.md). If your feature calls a model, run the [offline eval lab](examples/meeting-notes-eval/README.md) and adapt its checks to your own feature.
+
+## Run a club workshop
+
+For a 90-minute session, spend 10 minutes on FinalsPlanner, 20 on an idea and a spec, 45 building and verifying one task, and 15 on demos. Ask each pair to show one acceptance criterion passing.
 
 ## Install a skill
 

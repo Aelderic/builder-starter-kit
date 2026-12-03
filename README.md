@@ -1,26 +1,24 @@
 # Builder Starter Kit
 
-Build a small project with an AI coding agent and learn to check its work. This is the companion kit for Anson Koh’s *From Users to Builders* webinar for AKCSE YG. Its four steps are **Idea → Spec → Code → Prompt**.
+A student resource directory for building with AI and agents, curated by Anson Koh for the AKCSE YG *From Users to Builders* webinar. Browse it directly on GitHub. Each entry explains when it is useful and links to the people or projects behind it.
 
-**[Start the 10-minute walkthrough](START-HERE.md)** to turn three exams into a 54-hour study plan. Download and extract the [kit ZIP](https://github.com/Aelderic/builder-starter-kit/archive/refs/heads/main.zip), then open `examples/finals-planner/index.html` in your browser. The first exercise needs no account, API key, or installation.
+## Browse by what you need
 
-## Pick your next step
-
-| I want to… | Open |
+| I’m looking for… | Start here |
 |---|---|
-| Build my first feature in an hour | [Walkthrough and project setup](START-HERE.md) · [24 student project ideas](01-idea/IDEA-BANK.md) |
-| Tell an agent what to build and how to verify it | [Spec template](02-spec/SPEC.md) · [Task plan](03-code/TASKS.md) · [Copy-paste prompts](04-prompt/PROMPTS.md) |
-| See an example from idea through tests | [FinalsPlanner](examples/finals-planner/README.md) |
-| Check an AI feature before changing the prompt | [Offline meeting-notes lab](examples/meeting-notes-eval/README.md) · [Agents and evals guide](guides/AGENTS-AND-EVALS.md) |
-| Choose a tool or skill | [Free chat and coding tools, UI design, and slides](RESOURCES.md) · [Eight kit skills and how to use them](START-HERE.md#install-a-skill) |
-| Check my work and share it | [Best practices](guides/BEST-PRACTICES.md) · [Safety](guides/SAFETY.md) · [Shipping guide](guides/SHIP-IT.md) |
+| **A skill I can use** | [Agent skills directory](skills/README.md) — Impeccable for UI, PowerPoint and Google Slides skills, Playwright for browser checks, data tools, and eight workshop skills. |
+| **A product to try** | [Tools and student access](RESOURCES.md#choose-a-tool) — chat, coding agents, cloud editors, prototyping, local models, and API pricing. |
+| **A framework for my app** | [Frameworks and SDKs](guides/FRAMEWORKS.md) — first-party quickstarts for calling a model, retrieving documents, connecting tools, evaluating outputs, and tracing a run. |
+| **A prompt I can adapt** | [Builder prompts and original cookbooks](04-prompt/PROMPTS.md) for planning, coding, and review. [AI feature templates](04-prompt/AI-FEATURES.md) for answering from sources, extracting facts, classifying feedback, and evaluating changes. |
+| **A practice I can trust** | [Engineering practices](guides/BEST-PRACTICES.md), [safety](guides/SAFETY.md), and [research notes](guides/RESEARCH-NOTES.md) with the original studies, their limits, and checks to try. |
+| **A course or a community** | [Four-week learning path and Canadian student hackathons](guides/LEARNING-PATH.md) · [Courses and reference material](RESOURCES.md#learn-while-building) |
 
-Keep the [one-page cheat sheet](CHEATSHEET.pdf) beside you as you build. The [editable HTML source](guides/cheatsheet.html) also opens offline in your browser. Use the [four-week learning path](guides/LEARNING-PATH.md) for practice and the [research notes](guides/RESEARCH-NOTES.md) for the evidence behind the exercises.
+## Try a small project
 
-Stuck on a command or an unfamiliar term? Try the [student FAQ](guides/FAQ.md) or the [glossary](guides/GLOSSARY.md).
+The [10-minute walkthrough](START-HERE.md) turns three exams into a 54-hour study plan in your browser. To build your own feature, take one of the [24 project ideas](01-idea/IDEA-BANK.md), fill in the [spec template](02-spec/SPEC.md), and use the [one-page cheat sheet](CHEATSHEET.pdf) as you work. An [editable HTML version](guides/cheatsheet.html) is included.
 
-## Run a club workshop
+To see how to check an AI feature, try the [offline meeting-notes eval](examples/meeting-notes-eval/README.md). To publish a finished project, use the [shipping guide](guides/SHIP-IT.md). The [FAQ](guides/FAQ.md) and [glossary](guides/GLOSSARY.md) cover unfamiliar commands and terms.
 
-Spend 10 minutes on FinalsPlanner, 20 on an idea and a spec, 45 on one verified task, and 15 on demos. Ask each pair to show one acceptance criterion passing.
+## Credits and contributions
 
-Anson Koh · [Kit license](LICENSE) · [Upstream resources and credits](RESOURCES.md)
+The workshop materials are by Anson Koh. External entries link to their creators and carry their own licenses and terms. To suggest a resource, include its original author or maintainer, the official link, and one thing a student can do with it. [Kit license](LICENSE) · [Sources from the webinar](RESOURCES.md#sources-from-the-webinar)

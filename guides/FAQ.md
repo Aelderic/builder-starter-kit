@@ -10,7 +10,7 @@ A browser chat works for the idea and spec. For coding, choose an agent that can
 
 ### What if my tool doesn’t support skills?
 
-Open the relevant `SKILL.md`, paste its steps into the chat, and supply the files it needs. You can save its suggestions and run the checks yourself. [Skill instructions](../START-HERE.md#install-a-skill) · [Copy-paste prompts](../04-prompt/PROMPTS.md)
+Open the relevant `SKILL.md`, paste its steps into the chat, and supply the files it needs. You can save its suggestions and run the checks yourself. [Skill directory](../skills/README.md) · [Copy-paste prompts](../04-prompt/PROMPTS.md)
 
 ### What if I have no project idea?
 
