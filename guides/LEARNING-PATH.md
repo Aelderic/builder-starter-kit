@@ -1,6 +1,6 @@
 # LEARNING-PATH.md: four weeks, about 3–4 hours a week, all free
 
-Each week pairs one or two short courses with something you build. By the end you'll have a shipped project, your own skill, and a hackathon on your calendar. Links were checked on November 30, 2026.
+Each week pairs one or two short courses with something you build. By the end you'll have a shipped project, a reusable skill, and practice evaluating AI output.
 
 ---
 
@@ -17,9 +17,9 @@ Each week pairs one or two short courses with something you build. By the end yo
 - **DeepLearning.AI and JetBrains, Spec-Driven Development with Coding Agents.** Beginner level, about 75 minutes, free to watch. https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/
 
 **Build**
-- Follow Path B in [`START-HERE.md`](../START-HERE.md) on your own idea. Goal for the week: a `SPEC.md` with 4–8 acceptance criteria, and the first two tasks built, tested and committed.
+- Follow the one-hour path in [Start Here](../START-HERE.md) on your own idea. Aim for a `SPEC.md` with 4–8 acceptance criteria and two verified tasks.
 
-## Week 3 · Agents, Skills and MCP
+## Week 3 · Skills, evals, and tools
 **Learn** (pick two)
 - **Claude Academy: Introduction to Agent Skills** and **Claude Code in Action.** Free, with certificates. The habits carry over to other agents. https://academy.claude.com
 - **Hugging Face: MCP Course.** Free and hands-on. https://huggingface.co/learn/mcp-course
@@ -27,7 +27,7 @@ Each week pairs one or two short courses with something you build. By the end yo
 
 **Build**
 - Use `save-as-skill` to turn one workflow you repeat into your own skill.
-- Connect one MCP server with read-only access (for example GitHub's official server) and ask your agent to summarize your open issues.
+- Run the [offline eval lab](../examples/meeting-notes-eval/) and explain why the baseline fails. If your project needs an MCP tool, follow the [agent and model guide](AGENTS-AND-EVALS.md) and try it read-only in a test workspace.
 
 ## Week 4 · Ship and show
 **Learn**
@@ -54,7 +54,7 @@ Each week pairs one or two short courses with something you build. By the end yo
 ## Programs for students
 
 - **GitHub Student Developer Pack.** Free GitHub Pro plus offers from partner tools while you're a verified student. https://education.github.com/pack
-- **GitHub Copilot.** Copilot Free is open to everyone. Verified students can get the free Copilot Student plan, but GitHub paused new Copilot Student sign-ups on April 20, 2026, so check the GitHub Education page for the current status. https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students
+- **GitHub Copilot.** See the [current Copilot Student eligibility and access steps](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students).
 - **Major League Hacking (MLH).** The league behind most student hackathons. Events are usually free for students. https://mlh.com/events
 
 ### Canadian hackathons, winter 2027

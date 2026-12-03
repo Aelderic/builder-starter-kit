@@ -153,3 +153,21 @@ Read this SKILL.md before I install it. Summarize what it will make you do,
 any commands it runs, and anything risky (deleting files, network calls,
 reading secrets).
 ```
+
+## Review a deliverable before sharing it
+
+**Check a UI**
+```text
+Review <page> for <user's main task>. Check the mobile and desktop layouts,
+keyboard focus, form labels, and empty and error states. Give me the top
+three issues with reproduction steps and the smallest change for each.
+```
+
+**Outline a short deck**
+```text
+Turn <notes> into a five-slide talk for <audience>. Give each slide one claim,
+the evidence or visual that supports it, and a speaker cue. Flag claims
+that need a source. End with the action I want the audience to take.
+```
+
+See [UI and slide tools](../RESOURCES.md#ui-slides-and-reusable-toolsets) for maintained tools that support these workflows.

@@ -1,87 +1,49 @@
-# RESOURCES.md
+# Resources for AI builders
 
-Free and open resources for every step of the loop, plus courses, programs and the research behind the talk. Links were checked on **November 30, 2026**. Free tiers change often, so double-check before you rely on one.
+Start with [the walkthrough](START-HERE.md). Use this page when you need a tool, a course, or the original source for a practice. Account requirements, limits, model access, and API billing change. Check the provider's linked page before choosing.
 
-**Short on time?** Start with the items marked ★.
+## Choose a tool
 
----
+| If you want to… | Try | Access |
+|---|---|---|
+| Explore an idea, draft a spec, or ask for an explanation | [ChatGPT by OpenAI](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), [Claude by Anthropic](https://claude.com/pricing), or [QwenWork by Alibaba](https://qwenwork.ai/pricing) | Free plans with usage limits. The kit's copy-paste prompts work in chat. |
+| Edit a repo and run tests | [OpenAI Codex](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan), [GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans), or [OpenCode](https://opencode.ai/docs/models/#free-models) | Free entry points with limits. Check which surfaces and models your plan includes. |
+| Use a terminal agent you already know | [Anthropic Claude Code](https://claude.com/pricing), [Google Antigravity](https://antigravity.google/docs/getting-started), or [Alibaba Qwen Code](https://github.com/QwenLM/qwen-code) | Check plan or model-provider access. An open-source client can still use a paid model. |
+| Plan a larger project from a spec | [GitHub Spec Kit](https://github.com/github/spec-kit) or [AWS Kiro](https://kiro.dev/docs/specs/) | Spec Kit is open source. Check [Kiro plans](https://kiro.dev/pricing/) for limits. |
+| Run a model locally | [Ollama](https://docs.ollama.com/) | Check the model's hardware requirements and license. |
+| Add a model to your app | [OpenAI API](https://openai.com/api/pricing/), [Claude API](https://claude.com/pricing#api), or [Gemini API](https://ai.google.dev/gemini-api/docs/pricing) | Check API billing separately from chat access. The [offline eval lab](examples/meeting-notes-eval/) needs no key. |
 
-## Tools with a free path
+Verified students can also look at the [GitHub Student Developer Pack](https://education.github.com/pack) and the [current Copilot Student eligibility page](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students).
 
-| Tool | What it is | Free path | Link |
-|---|---|---|---|
-| ★ OpenCode | Open-source terminal coding agent (MIT), also desktop and IDE | Free built-in models with no account needed. The list rotates and has usage limits. You can also bring your own key | https://opencode.ai/docs |
-| ★ GitHub Copilot | Code completion, chat and agent mode in VS Code and JetBrains, plus Copilot CLI | **Copilot Free** is open to everyone. Verified students can get the free **Copilot Student** plan, but GitHub paused new sign-ups for it on April 20, 2026, so check the current status | https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students |
-| QwenWork | Alibaba's AI work agent (web and desktop): docs, research, web pages, Skills, connectors | Free plan with sign-up and daily bonus credits (limited-time offers). The international edition is in public beta | https://qwenwork.ai · docs: https://docs.qwenwork.ai |
-| Antigravity CLI (`agy`) | Google's agent platform and terminal agent | Free personal tier with weekly limits (personal Google account, 18+, supported countries). It replaced Gemini CLI for personal accounts on June 18, 2026 | https://antigravity.google/docs/getting-started |
-| Qwen Code | Open-source terminal coding agent | Free to install, but you bring a model: an API key (Alibaba Cloud Model Studio, OpenRouter, ...) or a local model. The free OAuth tier ended April 15, 2026 | https://github.com/QwenLM/qwen-code |
-| Kiro | AWS's spec-driven agentic IDE: `requirements.md` → `design.md` → `tasks.md` | Free tier with a monthly credit allowance | https://kiro.dev |
-| ★ GitHub Student Developer Pack | Free GitHub Pro plus partner offers for verified students | Free while you're a verified student | https://education.github.com/pack |
+## UI, slides, and reusable toolsets
 
-**Install OpenCode** (macOS/Linux; on Windows use WSL, Scoop or Chocolatey):
-```bash
-curl -fsSL https://opencode.ai/install | bash   # or: npm i -g opencode-ai@latest
-cd my-project && opencode                        # then type /init to create AGENTS.md
-```
+| Tool or skill | When to use it | Maintainer |
+|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Give a coding agent design guidance and review a UI for hierarchy, consistency, and accessibility. | Paul Bakaus and contributors |
+| [academic-pptx-skill](https://github.com/gabberflast/academic-pptx-skill) | Plan a research talk with clear slide claims, readable exhibits, and citations. This skill informed the webinar deck. | Gabberflast |
+| [Claude skills catalog](https://github.com/anthropics/skills) | Find Anthropic's PowerPoint, spreadsheet, Word, and PDF skills and see how skills are structured. Check each skill's terms. | Anthropic |
+| [OpenAI plugins](https://github.com/openai/plugins) | Browse integrations and skills for supported document and presentation workflows. | OpenAI and plugin maintainers |
+| [Quarto presentations](https://quarto.org/docs/presentations/) | Write slides in Markdown and render PowerPoint, HTML, or PDF. | Posit and Quarto contributors |
+| [Canva Presentations](https://www.canva.com/presentations/) | Work on a deck with a visual editor and templates. Some assets and features depend on the plan. | Canva |
 
-## Step 1 · Idea
-- ★ **Paul Graham, "How to Get Startup Ideas" (2012).** Look for problems, preferably ones you have yourself. https://paulgraham.com/startupideas.html
-- **This kit's idea bank:** 24 student-sized projects and a 5-minute picker. [`01-idea/IDEA-BANK.md`](01-idea/IDEA-BANK.md)
+These are links to upstream projects. Their licenses and terms apply. The MIT license in this repo covers the kit's own material. Review a skill's instructions, scripts, and permissions before installing it.
 
-## Step 2 · Spec
-- ★ **GitHub Spec Kit.** Open-source toolkit for spec-driven development with any coding agent: `/speckit.specify` → `/speckit.plan` → `/speckit.tasks` → `/speckit.implement`. https://github.com/github/spec-kit
-- **Kiro specs.** How a spec-driven IDE structures requirements (in EARS notation), design and tasks. https://kiro.dev/docs/specs/
-- **DeepLearning.AI and JetBrains, Spec-Driven Development with Coding Agents** (beginner, about 75 minutes, free to watch). https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/
+## Learn one thing, then build something
 
-## Step 3 · Code
-- ★ **Best practices for agentic coding.** Written for Claude Code, but the explore → plan → code → commit workflow and the verification advice apply to any agent. https://code.claude.com/docs/en/best-practices
-- **OpenCode docs:** rules and AGENTS.md, skills, MCP. https://opencode.ai/docs
-- **Google's engineering practices: Small CLs.** Why small changes get better reviews and fewer bugs. https://google.github.io/eng-practices/review/developer/small-cls.html
-- **Conventional Commits 1.0.0.** A simple format for commit messages. https://www.conventionalcommits.org/en/v1.0.0/
-- **GitHub Pages docs.** Host a static site for free. https://docs.github.com/en/pages
+- **Idea and scope** — Pick a weekly problem from the [idea bank](01-idea/IDEA-BANK.md). Read Paul Graham's [How to Get Startup Ideas](https://paulgraham.com/startupideas.html) for a way to look for problems you know firsthand.
+- **Spec and code** — Use the [spec template](02-spec/SPEC.md), then try [Spec-Driven Development with Coding Agents](https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/) from DeepLearning.AI and JetBrains. [MIT's Missing Semester](https://missing.csail.mit.edu/2026/) covers the shell, Git, debugging, and agentic coding.
+- **Review and ship** — Google's [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html) explains why small changes are easier to review. Practice in [GitHub Skills](https://skills.github.com) and follow the [kit's shipping guide](guides/SHIP-IT.md).
+- **Prompts and context** — Try the [kit's prompts](04-prompt/PROMPTS.md) alongside [Anthropic's context engineering guide](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), [OpenAI's prompting guide](https://developers.openai.com/api/docs/guides/prompt-engineering), or [Google's prompt design guide](https://ai.google.dev/gemini-api/docs/prompting-strategies).
+- **Agents and evals** — Take the [Hugging Face Agents Course](https://huggingface.co/learn/agents-course), explore [Microsoft's AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners), or try the [offline eval lab](examples/meeting-notes-eval/).
+- **Practice with others** — Find events on the [Major League Hacking calendar](https://mlh.com/events) or through your campus AKCSE chapter. See the [four-week learning path](guides/LEARNING-PATH.md).
 
-## Step 4 · Prompt
-- ★ **Anthropic: Prompt engineering overview and best practices.** https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-- **OpenAI: Prompt engineering guide.** https://developers.openai.com/api/docs/guides/prompt-engineering
-- **Google: Prompt design strategies (Gemini API).** https://ai.google.dev/gemini-api/docs/prompting-strategies
-- **Prompt Engineering Guide** (DAIR.AI, free and open source). https://www.promptingguide.ai
+## Standards and safety
 
-## Rules, Skills and MCP
-AGENTS.md, Agent Skills and MCP are all open standards hosted by the **Agentic AI Foundation** at the Linux Foundation, so they work across tools.
-- ★ **AGENTS.md:** the open "README for agents" format, used by more than 60,000 open-source projects. https://agents.md
-- ★ **Agent Skills specification:** supported by more than 70 agent platforms. https://agentskills.io/specification
-- **Example skills from Anthropic** (including `skill-creator` and a template). https://github.com/anthropics/skills
-- **skills CLI and directory:** `npx skills add <owner/repo>` installs skills into many agents. https://skills.sh
-- **What MCP is.** Think "USB-C port for AI applications". https://modelcontextprotocol.io
-- **Official MCP Registry:** a catalog of public servers. https://registry.modelcontextprotocol.io
-- **Good first MCP servers for coding** (read-only access where possible):
-  - GitHub MCP server (repos, issues, pull requests): https://github.com/github/github-mcp-server
-  - Context7 (current library docs, so the agent stops using outdated APIs): https://github.com/upstash/context7
-  - Playwright MCP (lets the agent test your app in a real browser): https://github.com/microsoft/playwright-mcp
+- [AGENTS.md](https://agents.md) for project instructions, the [Agent Skills specification](https://agentskills.io/specification) for reusable workflows, and the [skills CLI](https://github.com/vercel-labs/skills) for discovery and installation.
+- [Model Context Protocol](https://modelcontextprotocol.io/) for connecting to tools and data, the [official registry](https://registry.modelcontextprotocol.io/) for discovering servers, and the [Hugging Face MCP course](https://huggingface.co/learn/mcp-course) for practice.
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) and [MCP security guidance](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) for permissions, data boundaries, and reviewing model outputs.
+- [Claude Academy](https://academy.claude.com/) for courses on Claude, skills, and AI fluency.
 
-## Free courses
-The four-week plan in [`guides/LEARNING-PATH.md`](guides/LEARNING-PATH.md) puts these in order.
-- ★ **MIT, The Missing Semester of Your CS Education** (2026 edition): shell, git, debugging, packaging. https://missing.csail.mit.edu/2026/
-- ★ **GitHub Skills:** interactive courses that run in your own repo (Introduction to GitHub, GitHub Pages, Copilot, Actions). https://skills.github.com
-- **Claude Academy:** free courses with certificates, including Claude Code in Action, Introduction to Agent Skills, Introduction to MCP and AI Fluency for Students. https://academy.claude.com
-- **Hugging Face:** MCP Course and AI Agents Course. https://huggingface.co/learn/mcp-course · https://huggingface.co/learn/agents-course
-- **Microsoft open-source curricula:** Generative AI for Beginners, MCP for Beginners, AI Agents for Beginners. https://github.com/microsoft/generative-ai-for-beginners · https://github.com/microsoft/mcp-for-beginners · https://github.com/microsoft/ai-agents-for-beginners
+## Sources from the webinar
 
-## Practice and community
-- ★ **Major League Hacking (MLH) events:** free student hackathons, including the Canadian winter 2027 events listed in [`guides/LEARNING-PATH.md`](guides/LEARNING-PATH.md). https://mlh.com/events
-- **AKCSE YG:** the Young Generation network of the Association of Korean-Canadian Scientists and Engineers, which hosted this talk. Look for the AKCSE chapter on your campus for study nights, mentorship and events.
-
-## Safety and security
-- ★ **OWASP Top 10 for LLM Applications 2025:** prompt injection, sensitive information disclosure, supply chain and more. https://genai.owasp.org/llm-top-10/
-- **GitHub push protection for users:** blocks known secret types from being pushed to public repos. https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/push-protection-for-users
-- This kit's [`guides/SAFETY.md`](guides/SAFETY.md).
-
-## Research and industry reports
-- **DORA (Google Cloud), 2025 State of AI-assisted Software Development** and the **DORA AI Capabilities Model.** "AI is an amplifier"; seven capabilities, including strong version control and working in small batches. https://dora.dev/ai/capabilities-model/
-- **Stack Overflow 2026 Developer Survey: AI.** https://survey.stackoverflow.co/2026/ai
-- **METR (2025): Measuring the impact of early-2025 AI on experienced open-source developer productivity.** https://arxiv.org/abs/2507.09089
-- **KPMG in Canada (2026): student survey on generative AI.** https://kpmg.com/ca/en/media/2026/09/majority-of-students-use-ai-but-educators-sound-alarm.html
-- **Linux Foundation (2025): formation of the Agentic AI Foundation**, and **Anthropic (2026): donating Agent Skills to the Agentic AI Foundation.** https://www.linuxfoundation.org · https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
-
-## How the talk's slides were designed
-- **academic-pptx-skill:** a Skill for communication-first presentations (action titles, one idea per slide, citations, a conclusions slide left up during Q&A). https://github.com/gabberflast/academic-pptx-skill
+The [research notes](guides/RESEARCH-NOTES.md) explain the engineering evidence and how to apply it. The talk's survey context comes from [KPMG in Canada's student survey](https://kpmg.com/ca/en/media/2026/09/majority-of-students-use-ai-but-educators-sound-alarm.html) and the [Stack Overflow 2026 Developer Survey](https://survey.stackoverflow.co/2026/ai). See the [Linux Foundation's Agentic AI Foundation announcement](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) and [Anthropic's Agent Skills announcement](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) for the standards' history.
