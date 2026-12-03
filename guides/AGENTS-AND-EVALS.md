@@ -11,7 +11,7 @@
 | Put this in… | When you need… |
 |---|---|
 | `AGENTS.md` | Project rules, commands, and constraints every task should follow |
-| A `SKILL.md` folder | A reusable procedure for a specific job, such as debugging or evaluating outputs |
+| A skill folder containing `SKILL.md` | A reusable procedure for a specific job, such as debugging or evaluating outputs |
 | An MCP connection | A supported way for an agent to read from or act in another tool |
 
 ## Decide whether your app needs a model
@@ -23,7 +23,7 @@
 | A workflow when you can write down the sequence | Extract, validate, then show a review screen |
 | An agent when the next step depends on what it finds | Inspect a sandbox repo, choose relevant read-only checks, and summarize evidence |
 
-Start with real examples of the input and an expected result. For model calls, validate the response before using it and give users a way to edit it or retry. Use fake data during development. Keep API keys on the server, cap requests and retries, and set a usage budget before sharing an API-backed app.
+Start with representative inputs and expected results. For model calls, validate the response before using it and give users a way to edit it or retry. Use fake data during development. Keep API keys on the server, cap requests and retries, and set a usage budget before sharing an API-backed app.
 
 ## Write the eval before you change the prompt
 
@@ -33,7 +33,7 @@ An **eval** runs a saved set of inputs against a defined rubric. Keep a baseline
 2. Check shape and required facts in code. Review language quality and ambiguous judgments against a written rubric.
 3. Record the model, prompt version, case set, and results. Re-run important cases on live models to see variability. Track latency and cost if they matter to users.
 
-Try the [offline meeting-notes eval](../examples/meeting-notes-eval/) and copy the [eval plan template](../skills/evaluate-ai-feature/assets/EVAL.template.md) into your own project.
+Try the [offline meeting-notes eval](../examples/meeting-notes-eval/README.md) and copy the [eval plan template](../skills/evaluate-ai-feature/assets/EVAL.template.md) into your own project.
 
 ## Connect tools in a test workspace
 

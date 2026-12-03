@@ -17,6 +17,8 @@ Build a small project with an AI coding agent and learn to check its work. This 
 
 Keep the [one-page cheat sheet](CHEATSHEET.pdf) beside you as you build. Use the [four-week learning path](guides/LEARNING-PATH.md) for practice and the [research notes](guides/RESEARCH-NOTES.md) for the evidence behind the exercises.
 
+Stuck on a command or an unfamiliar term? Try the [student FAQ](guides/FAQ.md) or the [glossary](guides/GLOSSARY.md).
+
 ## Run a club workshop
 
 Spend 10 minutes on FinalsPlanner, 20 on an idea and a spec, 45 on one verified task, and 15 on demos. Ask each pair to show one acceptance criterion passing.

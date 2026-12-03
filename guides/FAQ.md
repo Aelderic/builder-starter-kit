@@ -1,45 +1,39 @@
-# FAQ.md: questions students ask
+# Student FAQ
 
-### Do I need to know how to code?
-You can start as a beginner. Try the [10-minute walkthrough](../START-HERE.md), then use `learn-as-you-build` to understand what the agent writes as you take on your own project.
+### Can I start without coding experience or an AI account?
 
-### Is using AI allowed for my coursework?
-It depends on the course, so check each syllabus and ask your instructor when it's unclear. Personal projects, clubs and most hackathons are fair game, but read their rules too. See [`SAFETY.md`](SAFETY.md).
+Yes. Extract the kit and open the FinalsPlanner page in your browser. Try changing one input, predict the result, and compare it with the plan. [10-minute walkthrough](../START-HERE.md)
 
-### Which tool should I start with?
-The one you'll actually open tonight. No install: QwenWork in the browser. Terminal: OpenCode, which has free built-in models. VS Code: GitHub Copilot Free. The loop and the files are the same in all of them, and you can switch later.
+### Which tool should I choose, and what does it cost?
 
-### I don't have an idea.
-Open [`01-idea/IDEA-BANK.md`](../01-idea/IDEA-BANK.md), pick one with "AI inside = No", and change one thing to make it yours. Or answer this: what took you too long this week?
+A browser chat works for the idea and spec. For coding, choose an agent that can open your project folder and run its checks. The kit and both examples are free to use. Hosted tools set their own limits, and model APIs may charge separately. [Tools, access, and student offers](../RESOURCES.md#choose-a-tool)
 
-### The agent wrote code I don't understand.
-Don't commit it yet. Ask it to explain the diff line by line, or run `learn-as-you-build`. If it's still unclear, ask for a simpler version. Clear code you understand beats clever code you don't.
+### What if my tool doesn’t support skills?
 
-### The agent keeps failing at the same bug.
-Use the two-strikes rule in [`03-code/WORKFLOW.md`](../03-code/WORKFLOW.md): after two failed fixes, go back to your last good commit, start a fresh session, and paste the "Stuck after two tries" prompt from [`04-prompt/PROMPTS.md`](../04-prompt/PROMPTS.md).
+Open the relevant `SKILL.md`, paste its steps into the chat, and supply the files it needs. You can save its suggestions and run the checks yourself. [Skill instructions](../START-HERE.md#install-a-skill) · [Copy-paste prompts](../04-prompt/PROMPTS.md)
 
-### Will I still learn anything if AI writes the code?
-Only if you stay in the loop. You write the spec, choose the plan, read every diff and answer the check questions. That's the part that builds judgment. Try writing one small function per project by hand, then compare it with the agent's version.
+### What if I have no project idea?
 
-### Does this cost anything?
-Everything in the kit is free. Each tool in [`RESOURCES.md`](../RESOURCES.md) has a free path, but free tiers change often and have limits, so check before you rely on one.
+Think of something that took too long last week. Pick one input and one output you could show a friend. The [idea bank](../01-idea/IDEA-BANK.md) has 24 examples.
 
-### Is my data private?
-It depends on the tool and your settings. Never paste personal data, other people's information, secrets or confidential work code. Check each tool's data and training settings.
+### Why does the terminal say “node: command not found”?
 
-### What's the difference between AGENTS.md, a skill and an MCP server?
-- **AGENTS.md** holds rules the agent follows on every task in this project.
-- **A skill** is a playbook for one kind of task, loaded only when needed.
-- **An MCP server** is a connector that lets the agent use an app or data source.
+Install [Node.js LTS](https://nodejs.org/en/download), reopen the terminal, and run `node --version`. Run the example commands from the extracted kit’s top-level folder. The browser exercise works independently of Node.
 
-### My tool doesn't support skills. Can I still use the kit?
-Yes. Open the skill's `SKILL.md` and paste its steps into your chat, or use the matching prompts in [`04-prompt/PROMPTS.md`](../04-prompt/PROMPTS.md). The templates work with any assistant.
+### Why does the meeting-notes lab report failures?
 
-### `node: command not found` when I run the tests.
-Install the LTS version of Node.js from https://nodejs.org, open a new terminal and try again. You can still open `index.html` without Node.
+The baseline deliberately invents one deadline and treats a suggestion as an agreement. Compare its 4/6 result with the passing example, then try your own prompt. [Eval lab](../examples/meeting-notes-eval/README.md)
 
-### Can I put an AI-assisted project on my resume?
-Yes. Be honest about how you built it and make sure you can explain every part. A clear spec, tests and a clean commit history show the judgment employers look for. See [`SHIP-IT.md`](SHIP-IT.md).
+### The agent made a change I can’t explain. What now?
 
-### Can I share or change this kit?
-Yes. It's MIT-licensed: fork it, adapt it for your club or class, and share your own skills back.
+Ask it to trace one example through the changed code. Predict the result for a different input and check your prediction. If a bug persists, save the smallest reproduction and test one possible cause at a time. [Learning skill](../skills/learn-as-you-build/SKILL.md) · [Debugging skill](../skills/debug-systematically/SKILL.md)
+
+### Can I use this in coursework, a club project, or my portfolio?
+
+Check the course or event rules before using AI on a submission. For a portfolio, describe what you built, where you used AI, and how you checked the result. Use sample data you can share. [Safety](SAFETY.md) · [Shipping guide](SHIP-IT.md)
+
+### Can I adapt the kit for my club?
+
+Yes. Keep the copyright and license notice with copies or substantial portions of this kit. Linked third-party resources have their own terms. [Kit license](../LICENSE) · [Resource credits](../RESOURCES.md)
+
+Look up unfamiliar terms in the [builder glossary](GLOSSARY.md).
