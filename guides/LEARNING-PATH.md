@@ -1,72 +1,26 @@
-# LEARNING-PATH.md: four weeks, about 3–4 hours a week, all free
+# Four weeks to build and share a project
 
-Each week pairs one or two short courses with something you build. By the end you'll have a shipped project, a reusable skill, and practice evaluating AI output.
+Allow about 3–4 hours a week. Choose one lesson each week and spend the rest building. You can complete the kit exercises with local files and a browser or Node.js. Course providers list any account requirements and paid extras.
 
----
-
-## Week 1 · Tools every builder uses
-**Learn**
-- **MIT, The Missing Semester of Your CS Education (2026 edition).** Watch "Introduction to the Shell" and "Version Control and Git". Lecture videos and notes. https://missing.csail.mit.edu/2026/
-- **GitHub Skills: Introduction to GitHub.** An interactive course that runs in your own repository, in under an hour. https://skills.github.com
-
-**Build**
-- Put this kit in your own GitHub repository, make three small commits with Conventional Commits messages, and watch the CI check run (see [`03-code/WORKFLOW.md`](../03-code/WORKFLOW.md)).
-
-## Week 2 · Spec-driven building
-**Learn**
-- **DeepLearning.AI and JetBrains, Spec-Driven Development with Coding Agents.** Beginner level, about 75 minutes, free to watch. https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/
-
-**Build**
-- Follow the one-hour path in [Start Here](../START-HERE.md) on your own idea. Aim for a `SPEC.md` with 4–8 acceptance criteria and two verified tasks.
-
-## Week 3 · Skills, evals, and tools
-**Learn** (pick two)
-- **Claude Academy: Introduction to Agent Skills** and **Claude Code in Action.** Free, with certificates. The habits carry over to other agents. https://academy.claude.com
-- **Hugging Face: MCP Course.** Free and hands-on. https://huggingface.co/learn/mcp-course
-- **Microsoft: MCP for Beginners.** A free, open-source curriculum with examples in several languages. https://github.com/microsoft/mcp-for-beginners
-
-**Build**
-- Use `save-as-skill` to turn one workflow you repeat into your own skill.
-- Run the [offline eval lab](../examples/meeting-notes-eval/) and explain why the baseline fails. If your project needs an MCP tool, follow the [agent and model guide](AGENTS-AND-EVALS.md) and try it read-only in a test workspace.
-
-## Week 4 · Ship and show
-**Learn**
-- **GitHub Skills: GitHub Pages.** Publish a site from your repository. https://skills.github.com
-
-**Build**
-- Follow [`SHIP-IT.md`](SHIP-IT.md): put your project online, write the README, record a 60-second demo, and sign up for a hackathon (list below).
-
----
-
-## Any time: using AI well
-- **Claude Academy: AI Fluency for Students.** Using AI well for learning, coursework and career planning. https://academy.claude.com
-- **Microsoft: Generative AI for Beginners.** A free course on how generative AI works and how to build with it. https://github.com/microsoft/generative-ai-for-beginners
-
-## Going further
-- **Hugging Face: AI Agents Course.** https://huggingface.co/learn/agents-course
-- **Microsoft: AI Agents for Beginners.** https://github.com/microsoft/ai-agents-for-beginners
-- **Google: Engineering Practices** (how Google does code review, including small changes). https://google.github.io/eng-practices/
-- **OWASP Top 10 for LLM Applications** (security risks of apps and agents built on language models). https://genai.owasp.org/llm-top-10/
-- **Prompt Engineering Guide** by DAIR.AI (free and open source). https://www.promptingguide.ai
-
----
-
-## Programs for students
-
-- **GitHub Student Developer Pack.** Free GitHub Pro plus offers from partner tools while you're a verified student. https://education.github.com/pack
-- **GitHub Copilot.** See the [current Copilot Student eligibility and access steps](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students).
-- **Major League Hacking (MLH).** The league behind most student hackathons. Events are usually free for students. https://mlh.com/events
-
-### Canadian hackathons, winter 2027
-
-| Event | Dates | Where |
+| Week | Learn | Build |
 |---|---|---|
-| Hack Canada | January 8–10, 2027 | Toronto, ON |
-| SheHacks+ 11 (diversity event; check eligibility) | January 8–10, 2027 | London, ON |
-| DeltaHacks | January 9–10, 2027 | Hamilton, ON |
-| uOttaHack 9 | January 15–17, 2027 | Ottawa, ON |
-| UofTHacks | January 15–17, 2027 | Toronto, ON |
-| nwHacks | January 16–17, 2027 | Vancouver, BC |
-| Hackville 2027 | January 22–24, 2027 | Mississauga, ON |
+| 1 · Shell and Git | Try the shell or Git lecture in [MIT’s Missing Semester](https://missing.csail.mit.edu/2026/) or work through [GitHub Skills’ Introduction to GitHub](https://github.com/skills/introduction-to-github). | Run FinalsPlanner locally. Create a repo from the template, make a small commit, and find its test results in the **Actions** tab. [Walkthrough](../START-HERE.md) |
+| 2 · Write a spec | Follow Paul Everitt’s [Spec-Driven Development with Coding Agents](https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents) from JetBrains and DeepLearning.AI. The graded assignment is a Pro feature. | Write 4–8 acceptance criteria for your idea. Build and verify two small tasks using the [coding workflow](../03-code/WORKFLOW.md). |
+| 3 · Skills and evals | Try [Introduction to agent skills](https://academy.claude.com/courses/introduction-to-agent-skills) from Anthropic or the [Hugging Face MCP Course](https://huggingface.co/learn/mcp-course) if your project needs an external tool. | Explain a failure in the [offline eval lab](../examples/meeting-notes-eval/README.md). Use [save-as-skill](../skills/save-as-skill/SKILL.md) to capture a workflow you’ve repeated. |
+| 4 · Ship and show | Follow the [GitHub Skills Pages exercise](https://github.com/skills/github-pages) to publish a static site. | Share a working demo and a README someone else can follow. Ask a classmate to try one task using only your instructions. [Shipping guide](SHIP-IT.md) |
 
-Dates come from MLH's 2027 season schedule as of November 30, 2026. Confirm them on each event's own site, because applications often close weeks before the event. More events, including online ones, are listed at https://mlh.com/events, and Hack the North in Waterloo, Canada's largest, runs each September.
+For independent practice, try [Anthropic’s AI Fluency for Students](https://academy.claude.com/courses/ai-fluency-for-students), [Microsoft’s Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners), or its [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners). The [resource directory](../RESOURCES.md) lists student programs and tools by task.
+
+## Canadian hackathons · January 2027
+
+Dates and cities checked December 3, 2026 against the [Major League Hacking season calendar](https://www.mlh.com/seasons/2027/events/). Use the organizer links for eligibility, deadlines, and applications.
+
+| Event | Dates | City |
+|---|---|---|
+| [Hack Canada](https://hackcanada.org/) | Jan 8–10 | Toronto, ON |
+| [SheHacks+ 11](https://www.shehacks.ca/) | Jan 8–10 | London, ON |
+| [DeltaHacks](https://www.deltahacks.com/) | Jan 9–10 | Hamilton, ON |
+| [uOttaHack 9](https://2027.uottahack.ca/) | Jan 15–17 | Ottawa, ON |
+| [UofTHacks](https://uofthacks.com/) | Jan 15–17 | Toronto, ON |
+| [nwHacks](https://nwhacks.io/) | Jan 16–17 | Vancouver, BC |
+| [Hackville](https://www.hackville.io/) | Jan 23–24 | Oakville, ON |
