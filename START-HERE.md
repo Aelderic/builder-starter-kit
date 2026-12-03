@@ -40,7 +40,7 @@ npx skills add Aelderic/builder-starter-kit --list
 npx skills add Aelderic/builder-starter-kit --skill idea-to-spec
 ```
 
-In an app that accepts skill ZIPs, upload the matching ZIP from the extracted kit’s `skill-zips/` folder. Then ask, for example, “Use idea-to-spec to interview me about a project for my student club.”
+If your app offers **Upload skill**, select one ZIP from the extracted kit’s `skill-zips/` folder. [See what each download contains](skill-zips/README.md). Then ask, for example, “Use idea-to-spec to interview me about a project for my student club.”
 
 | Job | Skill instructions |
 |---|---|
