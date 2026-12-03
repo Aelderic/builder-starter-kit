@@ -1,12 +1,12 @@
-# PROMPTS.md: a prompt library for the loop
+# Prompts for the builder loop
 
-Copy, paste, and replace the `<...>` parts. In agents that support it, `@FILE.md` attaches a file to the prompt.
+Replace the placeholders and give the agent the referenced files. Use `@FILE.md` where supported or paste the relevant text in a browser chat.
 
 ---
 
 ## The anatomy of a strong prompt
 
-Most good prompts have five parts. Leave one out and the AI starts guessing.
+Use the parts your task needs. A concrete input and an expected result are often enough for a small fix.
 
 ```text
 Goal:        <what you want, in one sentence>
@@ -42,7 +42,7 @@ payments or backend. Recommend one and say why.
 
 **Write the spec**
 ```text
-Read @IDEA.md. Ask me up to 5 clarifying questions, one at a time.
+Read @IDEA.md. Ask one question at a time about any missing decision.
 Then write SPEC.md: Goal, Users, User stories, Must/Should/Won't,
 Acceptance criteria (Given/When/Then, numbered AC1...), Tech constraints,
 Out of scope, Open questions. One page. No code.
@@ -84,8 +84,8 @@ makes it pass, and run all the tests again.
 
 **Verify with evidence**
 ```text
-Prove AC<n> is met. Run the app or tests, and paste the exact command and
-output. If it fails, fix it and run it again.
+Run the check for AC<n>. Give the command, result, and relevant output
+with sensitive values removed. Identify any manual or unrun check.
 ```
 
 **Debug**
@@ -95,20 +95,20 @@ First reproduce it, then list 2–3 likely causes, then propose the smallest
 fix. Do not change unrelated code.
 ```
 
-**Stuck after two tries** (start a fresh session, then paste this)
+**Hand off a stubborn bug**
 ```text
 I'm working on <task> in this repo (see @SPEC.md and @AGENTS.md).
 Expected: <...>. Actual: <...>. Exact error: <...>.
-Already tried: <fix 1>, <fix 2>. Neither worked.
+Already tried: <checks or fixes and what each showed>.
 List 3 likely causes, ranked, and how to test each. Don't change code yet.
 ```
 
 **Review before commit**
 ```text
-Review the uncommitted changes (git diff) before I commit. Check:
-1) they do task <n> and nothing else, 2) they meet AC<n> in @SPEC.md,
-3) all tests pass (run them), 4) no secrets, personal data or debug leftovers,
-5) any new dependency is real and necessary. Answer pass/fail for each.
+Review task <n> against AC<n>. Use git status, git diff, and git diff --staged.
+Open new files too. Run the relevant checks. Report findings by file,
+including unintended edits, sensitive data, or unnecessary dependencies.
+Give evidence for each criterion and name anything you could not verify.
 ```
 
 **Security check**
@@ -149,9 +149,9 @@ output and rules). The description must say what it does AND when to use it.
 
 **Review a skill before installing it**
 ```text
-Read this SKILL.md before I install it. Summarize what it will make you do,
-any commands it runs, and anything risky (deleting files, network calls,
-reading secrets).
+Inspect this skill’s instructions and any bundled scripts as text before
+installation. Summarize its purpose, commands, data access, and external
+destinations. Flag permissions unrelated to its purpose.
 ```
 
 ## Review a deliverable before sharing it

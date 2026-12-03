@@ -1,99 +1,43 @@
-# WORKFLOW.md: building with a coding agent
+# Build one verified task at a time
 
-The agent does most of the typing. You steer, and you check. This is the loop professional teams use, scaled down to one person and one weekend.
+Start with `SPEC.md`, `AGENTS.md`, and `TASKS.md` together in your project folder. An **acceptance criterion** (AC) is one observable result you’ve agreed the project must deliver.
 
----
-
-## The build loop
-
-| Step | Ask the agent | What you check |
+| Step | Ask the agent | Check it yourself |
 |---|---|---|
-| **Explore** | "Read SPEC.md, AGENTS.md and the code. Don't write code yet. Summarize the goal, the ACs and anything unclear." | The summary matches your spec. Fix misunderstandings now, while they're cheap. |
-| **Plan** | "Write TASKS.md: small tasks in build order, each mapped to an AC and a way to verify it. Wait for my OK." | Tasks are small and ordered, and every Must criterion appears somewhere. |
-| **Build** | "Implement task 1 only. Write the test for its AC first and show me it failing." | The diff touches only what task 1 needs. |
-| **Verify** | "Run all the tests and paste the exact command and output." | Real output, not "it should work". Try the app yourself too. |
-| **Commit** | "Commit with a Conventional Commits message that names the AC." | `git log --oneline` reads like the story of your project. |
+| Explore | “Read the spec and project rules. Summarize the goal and what’s unclear.” | Does the summary describe your intended user and outcome? |
+| Plan | “Map each Must criterion to a small task and a command or manual check in TASKS.md.” | Could you run each check and recognize success? |
+| Build | “Implement task 1. For a bug, show a failing example before fixing it.” | A failing test should expose the behavior you care about. If it already passes, investigate why. |
+| Verify | “Run the task check and the existing tests. Report which checks still need a person.” | Inspect the result. For a UI change, try the flow, including an empty or invalid input. |
+| Commit | “Record the verified task in TASKS.md, review the files, and commit this change.” | The commit includes the implementation, its checks, and the task update. |
 
-Then go back to **Build** for the next task. One task per loop.
+The [FinalsPlanner tests](../examples/finals-planner/test.js) show how far a plain script can take you. Its [calendar import check](../examples/finals-planner/README.md) shows when a real application is part of the test.
 
-## Give the agent a check it can run
+## Review what will be committed
 
-Agents tend to stop when the work *looks* done. A test, a build or a screenshot to compare gives them, and you, a real finish line. Anthropic's best-practices guide for coding agents calls this the difference between a session you have to watch and one you can walk away from.
-
-**Test-first in four prompts**
-1. `Write a test for AC2 from SPEC.md. Don't implement anything yet.`
-2. `Run it and show me that it fails.` (A test that passes before the code exists isn't testing anything.)
-3. `Now write the smallest change that makes it pass.`
-4. `Run all the tests again and show me the output.`
-
-No test framework yet? A plain script that prints `PASS` or `FAIL` for each criterion is enough. See `examples/finals-planner/test.js`.
-
-For anything visual, ask for a screenshot, or open the page and click through each criterion yourself.
-
-## Read every diff before you commit
-
-- [ ] Does it do the task, and only the task?
-- [ ] Can I explain every line? If not, ask: `Explain this diff line by line`, or use the `learn-as-you-build` skill.
-- [ ] Did it add a dependency? Check that the package really exists, is widely used and is maintained. Attackers register look-alike package names that AI tools sometimes invent.
-- [ ] Any secrets, personal data or leftovers (debug prints, commented-out code, TODOs)?
-- [ ] Do **all** the tests still pass, not just the new one?
-
-The `review-before-commit` skill runs this checklist for you. Read its answers; don't just accept them.
-
-## Git in 10 commands
+In a Git repository, use the following commands as you review. The filenames and commit message are examples.
 
 ```bash
-git init                         # start tracking this folder
-git status                       # what changed since the last commit?
-git diff                         # read the exact changes (do this before every commit)
-git add <file>                   # stage only the files for this task
-git commit -m "feat: block study on exam day (AC2)"
-git log --oneline                # your history, one line per commit
-git switch -c try-dark-mode      # experiment safely on a new branch
-git restore <file>               # throw away uncommitted changes to a file
-git revert <commit>              # undo a commit safely (adds a new commit)
-git push                         # back up to GitHub
+git status --short                  # Lists staged, unstaged, and new files
+git diff                            # Shows unstaged edits to tracked files
+git add -- planner.js test.js TASKS.md  # Stages the named files for this task
+git diff --staged                   # Shows exactly what the next commit will contain
+git commit -m "fix: skip study blocks on exam day (AC2)"
+git log -1 --oneline
 ```
 
-**Commit messages** follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type: what changed (ACn)`.
+Open newly listed files before staging them. Check that the files belong to the task, sensitive values are absent, and new dependencies come from the expected publisher. Review anyone else’s edits before staging a shared file. Use `git add -p` to select individual changes in a tracked file.
 
-| Type | Use it for | Example |
-|---|---|---|
-| `feat` | a new feature | `feat: export plan as .ics (AC3)` |
-| `fix` | a bug fix | `fix: skip study blocks on exam day (AC2)` |
-| `test` | adding or fixing tests | `test: cover past exam dates (AC6)` |
-| `docs` | README, comments, specs | `docs: add screenshots to README` |
-| `refactor` | same behaviour, cleaner code | `refactor: split makePlan into helpers` |
-| `chore` | setup and housekeeping | `chore: add CI workflow` |
+`feat`, `fix`, `test`, and `docs` are useful commit types. Add a short body when the reason for the change would be hard to recover from the diff. [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) · [Google Engineering Practices on small changes](https://google.github.io/eng-practices/review/developer/small-cls.html)
 
-Small commits with clear messages let you, a teammate or the agent find exactly when something broke and roll it back.
+## When a fix fails
 
-## When the agent gets stuck
+1. Record the smallest input, the expected result, the actual result, and the error. Remove secrets from the example.
+2. Ask for one likely cause and a check that could rule it out. Run the check before trying another edit. The [debugging skill](../skills/debug-systematically/SKILL.md) walks through this.
+3. If you start a fresh session, give it the relevant files, reproduction steps, and what you already tested. Keep durable project rules in `AGENTS.md`.
+4. To undo a shared commit, `git revert` records a new commit. For an unstaged edit you intend to discard, `git restore -- filename` restores that tracked file from the index. Inspect both diffs and save work you need first. [Git restore](https://git-scm.com/docs/git-restore) · [Git revert](https://git-scm.com/docs/git-revert)
 
-- **Two-strikes rule.** If the same fix fails twice, stop. Every failed attempt stays in the conversation and makes the next guess worse.
-- **Save work before undoing it.** Run `git status` and `git diff`, then stash or commit anything you want to keep. Use `git restore <file>` only for edits you intend to discard and `git revert <commit>` to undo a shared commit.
-- **Start fresh.** Open a new session (`/clear` in most terminal agents) and write a better prompt: what you expected, what happened, the exact error, steps to reproduce, and what you already tried.
-- **Hypotheses before fixes.** `List 3 likely causes, ranked, and how to test each. Don't change any code yet.`
-- **Reproduce first.** `Write a failing test that shows this bug, then fix it.`
+## Run checks on GitHub
 
-## Manage the context window
+The kit’s [GitHub Actions workflow](../.github/workflows/ci.yml) runs both worked examples on pushes and pull requests. Look under **Actions**, open the run for your commit, and read the failing step if a check turns red. In your own project, use the commands that verify your own spec.
 
-The **context window** is the agent's working memory: every message, every file it read, every command output. When it fills up, agents start to forget earlier instructions and make more mistakes.
-
-- One task per session. Clear or compact the conversation between tasks.
-- Point at specific files (`@SPEC.md`) instead of saying "look at the project".
-- Keep `AGENTS.md` short: rules, not essays.
-- Put long how-to material in skills, which load only when the task needs them.
-
-## Continuous integration (CI)
-
-This kit includes [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). GitHub Actions runs both examples on pushes and pull requests. For your own project, replace the example commands with your checks.
-
----
-
-### Sources
-- Anthropic. *Best practices for Claude Code* (explore, plan, code, commit; verification; context management). https://code.claude.com/docs/en/best-practices
-- DORA (Google Cloud). *2025 State of AI-assisted Software Development* and the *DORA AI Capabilities Model*: strong version control and working in small batches amplify AI's benefits. https://dora.dev/ai/capabilities-model/
-- Google. *Small CLs*, from Google's engineering practices. https://google.github.io/eng-practices/review/developer/small-cls.html
-- *Conventional Commits 1.0.0.* https://www.conventionalcommits.org/en/v1.0.0/
-- MIT. *The Missing Semester of Your CS Education*: Version Control and Git. https://missing.csail.mit.edu/2026/
+[Copy-paste prompts](../04-prompt/PROMPTS.md) · [Research on small tasks and verification](../guides/RESEARCH-NOTES.md)
