@@ -3,8 +3,8 @@
 import argparse
 import io
 import os
-import subprocess
 from pathlib import Path
+from shutil import ignore_patterns
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo
 
@@ -12,6 +12,8 @@ from zipfile import ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 ARCHIVES = ROOT / "skill-zips"
+LOCAL_FILES = ignore_patterns(".*", "__pycache__", "*.pyc", "node_modules", "dist", "build",
+                              "*.pem", "*.key", "Thumbs.db", "*~")
 
 
 def sync(path, content, check):
@@ -28,7 +30,18 @@ def sync(path, content, check):
     return True
 
 
-def archive(files):
+def archive(folder):
+    files = []
+    for directory, subdirs, names in os.walk(folder):
+        ignored = LOCAL_FILES(directory, subdirs + names)
+        subdirs[:] = [d for d in subdirs if d not in ignored]
+        for name in subdirs + [n for n in names if n not in ignored]:
+            path = Path(directory) / name
+            if path.is_symlink():
+                raise SystemExit(f"Include a distributable file instead of a symlink: {path}")
+            if path.is_file():
+                files.append(path)
+
     buffer = io.BytesIO()
     with ZipFile(buffer, "w") as bundle:
         for path in sorted(files):
@@ -60,17 +73,8 @@ def main():
         source = ROOT / template
         current.append(sync(assets / f"{source.stem}.template.md", source.read_bytes(), check))
 
-    # Honor the repository's ignore rules for local credentials and editor files.
-    names = subprocess.check_output(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "skills"],
-        cwd=ROOT,
-    )
-    paths = [ROOT / os.fsdecode(name) for name in names.split(b"\0") if name]
     for folder in folders:
-        files = [p for p in paths if folder in p.parents and p.is_file()]
-        if any(p.is_symlink() for p in files):
-            raise SystemExit(f"Skill contains a symlink. Include the distributable file in {folder.name}.")
-        current.append(sync(ARCHIVES / f"{folder.name}.zip", archive(files), check))
+        current.append(sync(ARCHIVES / f"{folder.name}.zip", archive(folder), check))
 
     obsolete = {p.stem for p in ARCHIVES.glob("*.zip")} - {p.name for p in folders}
     if obsolete:
