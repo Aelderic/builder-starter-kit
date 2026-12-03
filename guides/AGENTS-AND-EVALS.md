@@ -25,6 +25,8 @@
 
 Start with representative inputs and expected results. For model calls, validate the response before using it and give users a way to edit it or retry. Use fake data during development. Keep API keys on the server, cap requests and retries, and set a usage budget before sharing an API-backed app.
 
+The [framework guide](FRAMEWORKS.md) links the original quickstarts for adding a tool, retrieving documents, and tracing a run.
+
 ## Write the eval before you change the prompt
 
 An **eval** runs a saved set of inputs against a defined rubric. Keep a baseline, run the same cases after a prompt or model change, and read the failures.

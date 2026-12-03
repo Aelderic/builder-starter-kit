@@ -1,15 +1,18 @@
 # Resources for AI builders
 
-The [first exercise](START-HERE.md) runs in a browser with no account. For your own project, choose one tool for the job. The access notes below were checked December 3, 2026. Each provider lists its current limits.
+Find a product by the job you want to do. The links go to the providers’ own docs and plan pages. Access notes checked December 3, 2026. For libraries you can build into an app, open the [framework guide](guides/FRAMEWORKS.md).
 
 ## Choose a tool
 
 | Job | Tools and access |
 |---|---|
-| Plan in chat | Paste the [kit prompts](04-prompt/PROMPTS.md) into a free chat plan. [OpenAI ChatGPT](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq) · [Anthropic Claude](https://claude.com/pricing) · [Alibaba QwenWork](https://qwenwork.ai/pricing) |
-| Edit files and run tests | Codex includes local access on ChatGPT Free. Copilot Free has an allowance. OpenCode offers free models as well as paid providers. [OpenAI Codex](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) · [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/plans) · [OpenCode model options](https://opencode.ai/docs/console/models/#free-models) |
-| Use another coding agent | Open the project folder in your tool. Check account and model requirements before starting. [Anthropic Claude Code](https://code.claude.com/docs/en/overview) · [Google Antigravity](https://antigravity.google/docs/getting-started) · [Alibaba Qwen Code](https://github.com/QwenLM/qwen-code) |
+| Set up a place to code | Use [Visual Studio Code from Microsoft](https://code.visualstudio.com/docs/getstarted/overview) on your computer or open a browser workspace with [GitHub Codespaces](https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces). Personal GitHub accounts include a monthly Codespaces allowance. |
+| Plan in chat | Paste the [kit prompts](04-prompt/PROMPTS.md) into a free chat plan. [OpenAI ChatGPT](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq) · [Anthropic Claude](https://claude.com/pricing) · [Google Gemini](https://support.google.com/gemini/answer/16275805?hl=en) · [Alibaba QwenWork](https://qwenwork.ai/pricing) |
+| Edit files and run tests | Codex includes local access on ChatGPT Free. Copilot Free has an allowance. OpenCode offers free models as well as paid providers. [OpenAI Codex](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) · [GitHub Copilot IDE quickstart](https://docs.github.com/en/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide) and [plans](https://docs.github.com/en/copilot/get-started/plans) · [OpenCode model options](https://opencode.ai/docs/console/models/#free-models) |
+| Use another coding agent | Check account and model requirements. Claude Code requires an eligible subscription or provider billing. [Anthropic Claude Code](https://code.claude.com/docs/en/overview) · [Google Antigravity](https://antigravity.google/docs/getting-started) · [Alibaba Qwen Code](https://github.com/QwenLM/qwen-code) |
 | Build from a spec | Write the first spec with the [kit template](02-spec/SPEC.md). For a larger project, try [GitHub Spec Kit](https://github.com/github/spec-kit) or [Kiro specs](https://kiro.dev/docs/specs/) from AWS. [Kiro plans](https://kiro.dev/pricing/) |
+| Prototype a web interface | Describe a screen, preview it, and inspect the generated code with [v0 by Vercel](https://v0.app/docs/quickstart). See [current plan limits](https://v0.app/pricing). |
+| Publish a demo | Use [GitHub Pages](guides/SHIP-IT.md) for a static site or [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-overview) for an interactive model demo. Spaces offers CPU hosting and paid hardware upgrades. |
 | Run a model on your computer | Choose a model your hardware can run and read its license. [Ollama documentation](https://docs.ollama.com/) |
 | Call a model from your app | API billing is separate from a chat plan. Try the [offline eval](examples/meeting-notes-eval/README.md) first. [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) · [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing) · [Gemini API pricing](https://aistudio.google.com/docs/pricing) |
 
