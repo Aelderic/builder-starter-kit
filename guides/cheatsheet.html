@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Anson Koh">
+  <title>Builder Starter Kit · Build a small project with AI</title>
+  <style>
+    :root {
+      font-family: Inter, Arial, sans-serif;
+      color: #17233a;
+      background: #f5f6f2;
+      line-height: 1.38;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 74rem; margin: 2rem auto; padding: 2.25rem; background: white; }
+    header { padding: 1.25rem 1.5rem; background: #192541; color: white; border-radius: .5rem; }
+    header p, h1, h2, h3, section p, footer p { margin: 0; }
+    header p { color: #e3edab; font-weight: 650; font-size: .9rem; }
+    h1 { margin-top: .2rem; font-size: 2.15rem; letter-spacing: -.035em; line-height: 1.14; }
+    h2 { font-size: 1.4rem; letter-spacing: -.02em; line-height: 1.2; }
+    h3 { font-size: .86rem; margin: .9rem 0 .25rem; }
+    a { color: #164a75; text-underline-offset: .17em; }
+    a:focus-visible { outline: 3px solid #275497; outline-offset: 3px; }
+    code { font: .94em ui-monospace, Menlo, Consolas, monospace; }
+    .steps, .situations { display: grid; gap: .8rem; margin: 1.1rem 0; }
+    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .steps article { display: flex; flex-direction: column; padding: 1rem; border: 1px solid #ced6d8; border-top: .32rem solid #9ba85c; border-radius: .4rem; background: #f6f8f7; }
+    .steps .resource { margin-top: auto; padding-top: .85rem; }
+    .example { display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 1rem; padding: .9rem 1rem; border: 1px solid #c9d7a0; background: #f1f5e4; border-radius: .4rem; }
+    .example h2, .situations h2 { font-size: 1.12rem; margin-bottom: .3rem; }
+    .command { font-weight: bold; overflow-wrap: anywhere; }
+    .situations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .situations article { padding: .7rem .25rem 0; border-top: 2px solid #cbd1d7; }
+    .situations .resource { margin-top: .4rem; }
+    footer { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; border-top: 1px solid #cbd1d7; padding-top: .65rem; font-size: .88rem; }
+    nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    @media screen and (max-width: 56rem) {
+      main { padding: 1.25rem; margin: 0; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media screen and (max-width: 38rem) {
+      .steps, .situations, .example { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+    @page { size: letter landscape; margin: .4in; }
+    @media print {
+      :root { font-size: 15px; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      main { max-width: none; margin: 0; padding: 0; }
+      article, .example, footer { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>From Users to Builders · AKCSE YG</p>
+    <h1>Build a small project with AI</h1>
+  </header>
+
+  <section class="steps" aria-label="The four steps">
+    <article>
+      <h2>1 · Idea</h2>
+      <h3>Ask</h3>
+      <p>“Interview me about one weekly problem. Help me fill in IDEA.md with the user, input, and output.”</p>
+      <h3>Check</h3>
+      <p>Could you show a classmate the core action in a weekend?</p>
+      <p class="resource"><a href="https://github.com/Aelderic/builder-starter-kit/blob/main/01-idea/IDEA.md">Idea brief</a></p>
+    </article>
+    <article>
+      <h2>2 · Spec</h2>
+      <h3>Ask</h3>
+      <p>“Read IDEA.md. Write 4–8 observable checks for SPEC.md. Cover every Must and one bad input.”</p>
+      <h3>Check</h3>
+      <p>Make success measurable. With a four-hour cap, every day must stay at or below four hours.</p>
+      <p class="resource"><a href="https://github.com/Aelderic/builder-starter-kit/blob/main/02-spec/SPEC.md">Spec template</a></p>
+    </article>
+    <article>
+      <h2>3 · Code</h2>
+      <h3>Ask</h3>
+      <p>“Read SPEC.md and AGENTS.md. Name the first task in TASKS.md and how we’ll test it.”</p>
+      <h3>Check</h3>
+      <p>Run the check. Open new files. Review <code>git diff</code> and <code>git diff --staged</code> before committing.</p>
+      <p class="resource"><a href="https://github.com/Aelderic/builder-starter-kit/blob/main/03-code/WORKFLOW.md">Coding workflow</a></p>
+    </article>
+    <article>
+      <h2>4 · Prompt</h2>
+      <h3>Ask</h3>
+      <p>“Save this repeated workflow as a skill. Give it a trigger, short steps, and a way to check the result.”</p>
+      <h3>Check</h3>
+      <p>Keep project rules in AGENTS.md. Try the saved skill on a fresh example.</p>
+      <p class="resource"><a href="https://github.com/Aelderic/builder-starter-kit/blob/main/04-prompt/PROMPTS.md">Prompt library</a></p>
+    </article>
+  </section>
+
+  <section class="example" aria-label="Try the worked example">
+    <div>
+      <h2>Check the webinar example</h2>
+      <p>With Node.js, run from the kit folder.</p>
+    </div>
+    <div>
+      <p class="command"><code>node examples/finals-planner/test.js</code></p>
+      <p>Look for “All 7 checks passed” and a 54-hour sample plan.</p>
+    </div>
+  </section>
+
+  <section class="situations" aria-label="When you need another check">
+    <article>
+      <h2>When a fix fails</h2>
+      <p>Save the smallest input and the error. Test one likely cause before changing code again.</p>
+      <p class="resource"><a href="https://github.com/Aelderic/builder-starter-kit/blob/main/skills/debug-systematically/SKILL.md">Debugging skill</a></p>
+    </article>
+    <article>
+      <h2>When your app uses AI</h2>
+      <p>Save sample inputs and expected answers. Compare the same cases after each prompt change and read the failures.</p>
+      <p class="resource"><a href="https://github.com/Aelderic/builder-starter-kit/tree/main/examples/meeting-notes-eval">Offline eval lab</a></p>
+    </article>
+    <article>
+      <h2>Before you share</h2>
+      <p>Use shareable data, keep keys on the server, and review tool permissions. Ask a classmate to try the main task.</p>
+      <p class="resource"><a href="https://github.com/Aelderic/builder-starter-kit/blob/main/guides/SAFETY.md">Safety guide</a></p>
+    </article>
+  </section>
+
+  <footer>
+    <p>Builder Starter Kit · Anson Koh</p>
+    <nav aria-label="Continue with the kit">
+      <a href="https://github.com/Aelderic/builder-starter-kit/blob/main/START-HERE.md">Start here</a>
+      <a href="https://github.com/Aelderic/builder-starter-kit/blob/main/RESOURCES.md">Tools and credits</a>
+      <a href="https://github.com/Aelderic/builder-starter-kit/blob/main/guides/RESEARCH-NOTES.md">Research notes</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

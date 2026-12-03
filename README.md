@@ -15,7 +15,7 @@ Build a small project with an AI coding agent and learn to check its work. This 
 | Choose a tool or skill | [Free chat and coding tools, UI design, and slides](RESOURCES.md) · [Eight kit skills and how to use them](START-HERE.md#install-a-skill) |
 | Check my work and share it | [Best practices](guides/BEST-PRACTICES.md) · [Safety](guides/SAFETY.md) · [Shipping guide](guides/SHIP-IT.md) |
 
-Keep the [one-page cheat sheet](CHEATSHEET.pdf) beside you as you build. Use the [four-week learning path](guides/LEARNING-PATH.md) for practice and the [research notes](guides/RESEARCH-NOTES.md) for the evidence behind the exercises.
+Keep the [one-page cheat sheet](CHEATSHEET.pdf) beside you as you build. The [editable HTML source](guides/cheatsheet.html) also opens offline in your browser. Use the [four-week learning path](guides/LEARNING-PATH.md) for practice and the [research notes](guides/RESEARCH-NOTES.md) for the evidence behind the exercises.
 
 Stuck on a command or an unfamiliar term? Try the [student FAQ](guides/FAQ.md) or the [glossary](guides/GLOSSARY.md).
 
